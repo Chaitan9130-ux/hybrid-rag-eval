@@ -1,0 +1,52 @@
+[
+  {
+    "question": "What HTTP status code should FastAPI return when an uploaded file exceeds the size limit?",
+    "expected_source": "fastapi_guide.md",
+    "expected_keywords": ["413", "limit"]
+  },
+  {
+    "question": "How does FastAPI handle blocking CPU-bound endpoints vs async I/O?",
+    "expected_source": "fastapi_guide.md",
+    "expected_keywords": ["threadpool", "event loop"]
+  },
+  {
+    "question": "What is the Reciprocal Rank Fusion formula and default constant k?",
+    "expected_source": "rag_architecture.md",
+    "expected_keywords": ["60", "rank"]
+  },
+  {
+    "question": "Why combine BM25 lexical search with dense vector embeddings?",
+    "expected_source": "rag_architecture.md",
+    "expected_keywords": ["paraphrases", "exact"]
+  },
+  {
+    "question": "What do Recall@k and MRR measure in RAG evaluation?",
+    "expected_source": "rag_architecture.md",
+    "expected_keywords": ["Recall@k", "MRR"]
+  },
+  {
+    "question": "Which Python Docker base image reduces attack surface and image size?",
+    "expected_source": "docker_security.md",
+    "expected_keywords": ["3.12-slim", "attack surface"]
+  },
+  {
+    "question": "Why copy requirements.txt before copying app source files in a Dockerfile?",
+    "expected_source": "docker_security.md",
+    "expected_keywords": ["layer caching", "pip install"]
+  },
+  {
+    "question": "How should API keys and secrets be passed to a Docker container?",
+    "expected_source": "docker_security.md",
+    "expected_keywords": ["environment variables", "secrets"]
+  },
+  {
+    "question": "How can you test FastAPI routes in-process without running Uvicorn?",
+    "expected_source": "python_testing.md",
+    "expected_keywords": ["TestClient", "httpx"]
+  },
+  {
+    "question": "How do you test missing API key fallback behavior in pytest?",
+    "expected_source": "python_testing.md",
+    "expected_keywords": ["monkeypatch", "delenv"]
+  }
+]
