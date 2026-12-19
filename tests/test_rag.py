@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pytest
+
 from rag.chunker import chunk_markdown, load_corpus
 from rag.evaluator import EvalCase, evaluate_retriever
 from rag.retriever import HybridRetriever, synthesize_answer
@@ -49,3 +51,33 @@ def test_eval_suite_meets_quality_thresholds() -> None:
     assert hybrid_report.recall_at_k >= 0.85
     assert hybrid_report.mrr >= 0.70
     assert hybrid_report.faithfulness >= 0.85
+
+
+def test_chunk_markdown_invalid_window_raises() -> None:
+    with pytest.raises(ValueError, match="chunk_words must be greater than overlap_words"):
+        chunk_markdown("# Title\nsome content here", source="bad.md", chunk_words=20, overlap_words=20)
+
+
+def test_chunk_markdown_overlap_continuity() -> None:
+    md = "# Section\n" + " ".join(f"tok{i}" for i in range(15))
+    chunks = chunk_markdown(md, source="overlap.md", chunk_words=10, overlap_words=3)
+    assert len(chunks) == 2
+    first_words = chunks[0].text.split()[-3:]
+    second_words = chunks[1].text.split()[1:4]
+    assert first_words == second_words
+
+
+def test_retriever_individual_modes_bm25_and_dense() -> None:
+    chunks = load_corpus(ROOT / "data" / "docs")
+    retriever = HybridRetriever(chunks)
+    for mode in ("bm25", "dense"):
+        hits = retriever.search("FastAPI upload size", top_k=2, mode=mode)
+        assert len(hits) == 2
+        assert [h.rank for h in hits] == [1, 2]
+        assert hits[0].score >= hits[1].score
+
+
+def test_synthesize_answer_empty_hits_returns_insufficient_context() -> None:
+    answer, mode = synthesize_answer("Anything?", [])
+    assert mode == "extractive"
+    assert "Insufficient context" in answer
